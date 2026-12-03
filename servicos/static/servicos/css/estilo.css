@@ -1,0 +1,272 @@
+/* ============================================================
+   Jherika Silva Beauty — Paleta extraída do Instagram
+   ============================================================ */
+:root{
+  --branco:       #FCFAF7;
+  --creme:        #F5F0EA;
+  --areia:        #EBE3D9;
+  --nude:         #D6C5B5;
+  --dourado:      #C09B7A;
+  --marrom:       #4A3730;
+  --carvao:       #2E2320;
+  --texto-sub:    #756259;
+  --sombra:       0 15px 35px -20px rgba(74, 55, 48, 0.25);
+
+  --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+  --fonte-texto:  'Jost', system-ui, -apple-system, sans-serif;
+  --raio:         16px;
+  --largura:      1100px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--fonte-texto);
+  font-weight:400;
+  color:var(--marrom);
+  background:var(--branco);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3{ font-family:var(--fonte-titulo); font-weight:500; line-height:1.15; margin:0 0 .4em; letter-spacing:.01em; }
+h1{ font-size:clamp(2.2rem, 4.8vw, 3.8rem); color:var(--carvao); }
+h2{ font-size:clamp(1.8rem, 3.2vw, 2.6rem); color:var(--carvao); }
+h3{ font-size:1.3rem; }
+p{ margin:0 0 1em; }
+
+.miolo{ width:min(var(--largura), 90vw); margin-inline:auto; }
+
+/* ---------- Header ---------- */
+.topo{
+  position:sticky; top:0; z-index:40;
+  background:rgba(252,250,247,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(74,55,48,.06);
+}
+.topo-miolo{ display:flex; align-items:center; justify-content:space-between; padding:1rem 0; gap:1rem; }
+.marca{ display:flex; align-items:center; gap:.8rem; }
+.marca-mono{
+  font-family:var(--fonte-titulo); font-weight:600; font-size:1.5rem;
+  width:48px; height:48px; display:grid; place-items:center;
+  border:1px solid var(--marrom); border-radius:50%;
+  color:var(--marrom);
+}
+.marca-nome{ font-family:var(--fonte-titulo); font-size:1.3rem; line-height:1.1; font-weight:500; }
+.marca-nome small{ 
+  display:block; font-family:var(--fonte-texto); font-size:.65rem; 
+  letter-spacing:.25em; text-transform:uppercase; color:var(--dourado); 
+  margin-top:4px; font-weight:400; 
+}
+.menu{ display:flex; align-items:center; gap:1.8rem; font-size:.9rem; font-weight:400; }
+.menu a{ position:relative; padding:.2rem 0; transition:color .2s; }
+.menu a:not(.botao):hover{ color:var(--dourado); }
+.menu a:not(.botao)::after{
+  content:""; position:absolute; left:0; bottom:-4px; height:1px; width:0;
+  background:var(--dourado); transition:width .25s;
+}
+.menu a:not(.botao):hover::after{ width:100%; }
+
+/* ---------- Botões ---------- */
+.botao{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.85rem 1.8rem;
+  background:var(--marrom); color:var(--branco);
+  border:1px solid var(--marrom); border-radius:999px;
+  font-family:var(--fonte-texto); font-weight:400; font-size:.9rem;
+  letter-spacing:.05em; cursor:pointer; transition:all .25s ease;
+}
+.botao:hover{ background:var(--carvao); border-color:var(--carvao); transform:translateY(-1px); }
+.botao-claro{ background:transparent; color:var(--marrom); border-color:var(--marrom); }
+.botao-claro:hover{ background:var(--marrom); color:var(--branco); }
+.botao-pequeno{ padding:.6rem 1.3rem; font-size:.85rem; }
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:clamp(3rem, 7vw, 6rem) 0;
+  background:
+    radial-gradient(100% 80% at 100% 0%, var(--areia) 0%, transparent 60%),
+    radial-gradient(80% 60% at 0% 100%, rgba(214,197,181,.3) 0%, transparent 60%),
+    var(--creme);
+  overflow:hidden;
+}
+.hero-miolo{
+  display:grid; grid-template-columns:1.1fr .9fr;
+  gap:clamp(2rem, 6vw, 5rem);
+  align-items:center;
+}
+.hero p{ font-size:1.1rem; color:var(--texto-sub); max-width:48ch; font-weight:300; }
+.acoes{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.5rem; }
+
+/* Arco (o formato de sobrancelha) */
+.arco{
+  position:relative; aspect-ratio:4/5;
+  width:100%; max-width:380px; margin-inline:auto;
+  border-radius:50% 50% 12px 12px / 42% 42% 0 0;
+  background: linear-gradient(145deg, var(--nude), var(--areia) 50%, var(--dourado) 100%);
+  box-shadow:var(--sombra);
+  padding:12px;
+}
+.arco-interno{
+  width:100%; height:100%;
+  border-radius:50% 50% 6px 6px / 42% 42% 0 0;
+  background: var(--branco);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.8rem; text-align:center; padding:2rem 1.5rem;
+  border:1px solid rgba(74,55,48,.05);
+}
+.monograma{
+  font-family:var(--fonte-titulo); font-weight:400;
+  font-size:clamp(4rem, 8vw, 6rem); line-height:1;
+  color:var(--marrom); font-style:italic;
+}
+.arco-legenda{
+  font-size:.7rem; letter-spacing:.35em; text-transform:uppercase;
+  color:var(--dourado); font-weight:500;
+}
+
+/* ---------- Seções ---------- */
+.secao{ padding:clamp(3.5rem, 6vw, 5.5rem) 0; }
+.secao-areia{ background:var(--areia); }
+.secao-titulo{ text-align:center; max-width:580px; margin:0 auto 3rem; }
+.secao-titulo p{ color:var(--texto-sub); font-weight:300; }
+
+/* ---------- Serviços ---------- */
+.servicos{ list-style:none; padding:0; margin:0; display:grid; gap:1.2rem; }
+.servico{
+  display:grid; grid-template-columns:96px 1fr auto;
+  align-items:center; gap:1.5rem;
+  background:var(--branco);
+  border:1px solid rgba(74,55,48,.08);
+  border-radius:var(--raio);
+  padding:1.2rem 1.5rem;
+  transition:all .3s ease;
+}
+.servico:hover{ transform:translateY(-2px); box-shadow:var(--sombra); border-color:rgba(192,155,122,.4); }
+.servico-foto{ width:96px; height:96px; object-fit:cover; border-radius:12px; }
+.servico-texto h3{ margin:0 0 .3rem; font-size:1.4rem; }
+.servico-texto p{ margin:0; color:var(--texto-sub); font-size:.95rem; font-weight:300; }
+.servico-info{ display:flex; align-items:center; gap:1.5rem; }
+.preco{ font-family:var(--fonte-titulo); font-size:1.5rem; color:var(--marrom); font-weight:600; }
+.duracao{ font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--texto-sub); }
+.servico-info a{
+  font-size:.85rem; font-weight:500; padding:.6rem 1.2rem;
+  border-radius:999px; border:1px solid var(--marrom);
+  transition:all .2s;
+}
+.servico-info a:hover{ background:var(--marrom); color:var(--branco); }
+.vazio{
+  list-style:none; padding:2.5rem; text-align:center;
+  background:var(--branco); border:1px dashed var(--nude);
+  border-radius:var(--raio); color:var(--texto-sub);
+}
+
+/* ---------- Passos ---------- */
+.passos{
+  list-style:none; counter-reset:passo; padding:0; margin:0;
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;
+}
+.passos li{
+  background:var(--branco); border-radius:var(--raio);
+  padding:2rem 1.5rem; position:relative;
+  border:1px solid rgba(74,55,48,.05);
+  text-align:center;
+}
+.passos li::before{
+  counter-increment:passo; content:counter(passo,decimal-leading-zero);
+  font-family:var(--fonte-titulo); font-size:2.8rem; line-height:1;
+  color:var(--nude); display:block; margin-bottom:.5rem;
+  font-style:italic;
+}
+.passos h3{ font-size:1.2rem; }
+.passos p{ color:var(--texto-sub); font-size:.95rem; margin:0; font-weight:300; }
+
+/* ---------- Contato (no rodapé via id, mas se precisar de grid) ---------- */
+.contato-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin:0; }
+.contato-grid > div{ background:var(--creme); border-radius:var(--raio); padding:1.5rem; }
+.contato-grid dt{ font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; color:var(--dourado); margin-bottom:.4rem; }
+.contato-grid dd{ margin:0; font-family:var(--fonte-titulo); font-size:1.3rem; }
+
+/* ---------- Páginas internas ---------- */
+.pagina{ max-width:680px; margin:0 auto; padding:clamp(2.5rem, 6vw, 5rem) 0; }
+.lead{ font-size:1.1rem; color:var(--texto-sub); font-weight:300; margin-bottom:2rem; }
+.aviso{ padding:1rem 1.2rem; border-radius:12px; margin:1rem 0; background:#FCF4EA; border:1px solid #E5D0B5; color:var(--marrom); font-size:.95rem; }
+
+/* Formulário de busca */
+.busca{
+  display:grid; grid-template-columns:1fr 1fr auto; gap:1.2rem;
+  background:var(--creme); padding:1.8rem; border-radius:var(--raio);
+  margin:2rem 0; align-items:end;
+}
+.busca > div, .dados > div{ display:flex; flex-direction:column; gap:.4rem; }
+.busca label, .dados label{ font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--marrom); font-weight:500; }
+.campo-botao{ justify-content:flex-end; }
+input, select{
+  font-family:inherit; font-size:1rem; padding:.8rem 1rem;
+  border:1px solid rgba(74,55,48,.15); border-radius:12px;
+  background:var(--branco); color:var(--marrom);
+  transition:all .2s;
+}
+input:focus, select:focus{ outline:none; border-color:var(--dourado); box-shadow:0 0 0 3px rgba(192,155,122,.15); }
+
+/* Etapa de horários */
+.etapa{ margin-top:1rem; }
+fieldset{ border:none; padding:0; margin:0 0 2rem; }
+legend{ font-family:var(--fonte-titulo); font-size:1.4rem; margin-bottom:1rem; color:var(--carvao); }
+.horarios-lista{ display:grid; grid-template-columns:repeat(auto-fill, minmax(90px, 1fr)); gap:.8rem; }
+.horario-radio{ position:absolute; opacity:0; pointer-events:none; }
+.horario{
+  display:block; text-align:center; padding:.8rem 0;
+  border:1px solid rgba(74,55,48,.15); border-radius:12px;
+  cursor:pointer; font-weight:500; font-size:.95rem; transition:all .2s;
+}
+.horario:hover{ border-color:var(--dourado); }
+.horario-radio:checked + .horario{ background:var(--marrom); color:var(--branco); border-color:var(--marrom); }
+.dados{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:1.5rem 0 2rem; }
+
+/* Resumo no sucesso */
+.resumo{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; background:var(--creme); padding:1.8rem; border-radius:var(--raio); margin:2rem 0; text-align:center; }
+.resumo dt{ font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--texto-sub); margin-bottom:.3rem; }
+.resumo dd{ margin:0; font-family:var(--fonte-titulo); font-size:1.4rem; color:var(--marrom); font-weight:600; }
+
+/* ---------- Rodapé ---------- */
+.rodape{ background:var(--carvao); color:var(--areia); padding:4rem 0 2rem; }
+.rodape-grade{ display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(235,227,217,.1); }
+.rodape-marca{ font-family:var(--fonte-titulo); font-size:1.8rem; margin:0 0 .5rem; color:var(--branco); font-style:italic; }
+.rodape-titulo{ font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; color:var(--dourado); margin:0 0 .5rem; }
+.rodape-texto{ margin:0; font-size:.95rem; color:#A89A90; font-weight:300; line-height:1.8; }
+.rodape a:hover{ color:var(--branco); }
+.rodape-fim{ text-align:center; font-size:.8rem; color:#6A5B52; margin:2rem 0 0; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante{
+  position:fixed; right:1.5rem; bottom:1.5rem; z-index:60;
+  width:56px; height:56px; border-radius:50%;
+  background:#25D366; color:#fff;
+  display:grid; place-items:center;
+  box-shadow:0 10px 25px -8px rgba(37,211,102,.5);
+  transition:transform .2s;
+}
+.whats-flutuante:hover{ transform:scale(1.08); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px){
+  .hero-miolo{ grid-template-columns:1fr; text-align:center; }
+  .hero p{ margin-inline:auto; }
+  .acoes{ justify-content:center; }
+  .arco{ max-width:300px; }
+  .passos{ grid-template-columns:1fr; }
+  .contato-grid{ grid-template-columns:1fr; }
+  .rodape-grade{ grid-template-columns:1fr; text-align:center; }
+}
+@media (max-width: 720px){
+  .menu a:not(.botao){ display:none; }
+  .servico{ grid-template-columns:72px 1fr; gap:1rem; }
+  .servico-foto{ width:72px; height:72px; }
+  .servico-info{ grid-column:1 / -1; justify-content:space-between; padding-top:.8rem; border-top:1px dashed rgba(74,55,48,.1); margin-top:.5rem; }
+  .busca{ grid-template-columns:1fr; }
+  .dados{ grid-template-columns:1fr; }
+  .resumo{ grid-template-columns:1fr; }
+}
