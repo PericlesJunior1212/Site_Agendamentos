@@ -1,0 +1,63 @@
+{% extends "servicos/base.html" %}
+
+{% block titulo %}Agendamento recebido | Jherika Silva{% endblock %}
+
+{% block conteudo %}
+<section class="miolo">
+  <div class="pagina">
+    <h1>Agendamento recebido</h1>
+    <p class="lead">Seu pedido foi registrado e está aguardando confirmação.</p>
+
+    <dl class="resumo">
+      <div>
+        <dt>Serviço</dt>
+        <dd>{{ agendamento.servico.nome }}</dd>
+      </div>
+      <div>
+        <dt>Data</dt>
+        <dd>{{ agendamento.inicio|date:"d/m/Y" }}</dd>
+      </div>
+      <div>
+        <dt>Horário</dt>
+        <dd>{{ agendamento.inicio|time:"H:i" }}</dd>
+      </div>
+    </dl>
+
+    <div class="acoes">
+      <a class="botao" href="{% url 'servicos:lista' %}">Voltar ao início</a>
+      <a class="botao botao-claro" href="https://wa.me/5521971383001">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}{% extends "servicos/base.html" %}
+
+{% block titulo %}Agendamento recebido | Jherika Silva{% endblock %}
+
+{% block conteudo %}
+<section class="miolo">
+  <div class="pagina">
+    <h1>Agendamento recebido</h1>
+    <p class="lead">Seu pedido foi registrado e está aguardando confirmação.</p>
+
+    <dl class="resumo">
+      <div>
+        <dt>Serviço</dt>
+        <dd>{{ agendamento.servico.nome }}</dd>
+      </div>
+      <div>
+        <dt>Data</dt>
+        <dd>{{ agendamento.inicio|date:"d/m/Y" }}</dd>
+      </div>
+      <div>
+        <dt>Horário</dt>
+        <dd>{{ agendamento.inicio|time:"H:i" }}</dd>
+      </div>
+    </dl>
+
+    <div class="acoes">
+      <a class="botao" href="{% url 'servicos:lista' %}">Voltar ao início</a>
+      <a class="botao botao-claro" href="https://wa.me/5521971383001">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

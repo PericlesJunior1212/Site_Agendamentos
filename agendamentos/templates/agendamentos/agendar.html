@@ -1,0 +1,71 @@
+{% extends "servicos/base.html" %}
+
+{% block titulo %}Agendar horário | Jherika Silva{% endblock %}
+
+{% block conteudo %}
+<section class="miolo">
+  <div class="pagina">
+    <h1>Agendar horário</h1>
+    <p class="lead">Escolha o serviço e a data para ver os horários livres.</p>
+
+    {% for m in messages %}
+      <p class="aviso" role="alert">{{ m }}</p>
+    {% endfor %}
+
+    <form method="get" class="busca">
+      <div>
+        {{ busca.servico.label_tag }}
+        {{ busca.servico }}
+        {{ busca.servico.errors }}
+      </div>
+      <div>
+        {{ busca.data.label_tag }}
+        {{ busca.data }}
+        {{ busca.data.errors }}
+      </div>
+      <div class="campo-botao">
+        <button type="submit" class="botao">Ver horários livres</button>
+      </div>
+    </form>
+
+    {% if servico %}
+      <div class="etapa">
+        <h2>{{ servico.nome }}, {{ dia|date:"d/m/Y" }}</h2>
+
+        {% if horarios %}
+          <form method="post" action="{% url 'agendamentos:confirmar' %}">
+            {% csrf_token %}
+            {{ dados.servico }}
+
+            <fieldset>
+              <legend>Escolha um horário</legend>
+              <div class="horarios-lista">
+                {% for h in horarios %}
+                  <input type="radio" class="horario-radio" name="inicio"
+                         id="horario{{ forloop.counter }}" value="{{ h|date:'c' }}" required>
+                  <label class="horario" for="horario{{ forloop.counter }}">{{ h|time:"H:i" }}</label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <div class="dados">
+              <div>
+                {{ dados.cliente_nome.label_tag }}
+                {{ dados.cliente_nome }}
+              </div>
+              <div>
+                {{ dados.cliente_telefone.label_tag }}
+                {{ dados.cliente_telefone }}
+              </div>
+            </div>
+
+            <button type="submit" class="botao">Confirmar agendamento</button>
+          </form>
+        {% else %}
+          <p class="vazio">Não há horários livres nesse dia. Escolha outra data.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
