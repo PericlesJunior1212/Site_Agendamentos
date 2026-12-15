@@ -1,10 +1,14 @@
+from urllib.parse import quote
+
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .forms import BuscaHorarioForm, DadosClienteForm
 from .models import Agendamento, horarios_livres
+
 
 def agendar(request):
     busca = BuscaHorarioForm(request.GET or None)
@@ -22,6 +26,7 @@ def agendar(request):
 
     return render(request, "agendamentos/agendar.html", contexto)
 
+
 @require_POST
 def confirmar(request):
     form = DadosClienteForm(request.POST)
@@ -38,8 +43,24 @@ def confirmar(request):
         messages.error(request, " ".join(erro.messages))
         return redirect("agendamentos:agendar")
 
+    # guarda na sessão para que só quem agendou veja a tela de sucesso
+    request.session["ultimo_agendamento"] = agendamento.pk
     return redirect("agendamentos:sucesso", pk=agendamento.pk)
 
+
 def sucesso(request, pk):
+    if request.session.get("ultimo_agendamento") != pk:
+        return redirect("agendamentos:agendar")
+
     agendamento = get_object_or_404(Agendamento, pk=pk)
-    return render(request, "agendamentos/sucesso.html", {"agendamento": agendamento})
+    inicio = timezone.localtime(agendamento.inicio)
+    texto = (
+        f"Olá, Jherika! Acabei de agendar {agendamento.servico.nome} "
+        f"para {inicio:%d/%m/%Y} às {inicio:%H:%M}. "
+        f"Meu nome é {agendamento.cliente_nome}."
+    )
+    contexto = {
+        "agendamento": agendamento,
+        "whatsapp_url": f"https://wa.me/5521971383001?text={quote(texto)}",
+    }
+    return render(request, "agendamentos/sucesso.html", contexto)

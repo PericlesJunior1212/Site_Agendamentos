@@ -18,20 +18,19 @@
         <span class="marca-mono">S</span>
         <div class="marca-nome">
           Jherika Silva
-          <small>Sobrancelhas & Cílios</small>
+          <small>Sobrancelhas &amp; Cílios</small>
         </div>
       </a>
       <nav class="menu">
-        <a href="#servicos">Serviços</a>
-        <a href="#como-agendar">Como agendar</a>
-        <a href="#contato">Contato</a>
+        <a href="{% url 'servicos:lista' %}#servicos">Serviços</a>
+        <a href="{% url 'servicos:lista' %}#como-agendar">Como agendar</a>
+        <a href="{% url 'servicos:lista' %}#contato">Contato</a>
         <a class="botao botao-pequeno" href="{% url 'agendamentos:agendar' %}">Agendar</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- É AQUI QUE O CONTEÚDO DAS OUTRAS PÁGINAS VAI ENTRAR -->
     {% block conteudo %}{% endblock %}
   </main>
 
